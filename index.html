@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PDF自動スクリーンショット</title>
+    <meta name="description" content="PDFファイルを自動的に画像に変換し、ダウンロードできるツール">
+
+    <!-- Discord/iframe embedding support -->
+    <meta name="theme-color" content="#0f0f23">
+    <meta property="og:title" content="PDF自動スクリーンショット">
+    <meta property="og:description" content="PDFファイルを自動的に画像に変換">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="icon">📸</span>
+                PDF自動スクリーンショット
+            </h1>
+            <p class="subtitle">PDFファイルをアップロードして、全ページを画像に変換</p>
+        </header>
+
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <h2>PDFファイルをドロップ</h2>
+                <p>または、クリックしてファイルを選択</p>
+                <input type="file" id="fileInput" accept=".pdf" hidden>
+            </div>
+        </div>
+
+        <div class="info-section" id="infoSection" style="display: none;">
+            <div class="info-card">
+                <div class="info-header">
+                    <span class="file-name" id="fileName"></span>
+                    <button class="btn-secondary" id="changeFileBtn">ファイル変更</button>
+                </div>
+                <div class="info-details">
+                    <span id="pageCount"></span>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="convertBtn">
+                <span class="btn-icon">✨</span>
+                全ページをスクリーンショット
+            </button>
+        </div>
+
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-card">
+                <h3>変換中...</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">0 / 0 ページ</p>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2>変換完了！</h2>
+                <div class="results-actions">
+                    <button class="btn-secondary" id="uploadNewBtn">
+                        <span class="btn-icon">📁</span>
+                        新しいPDFをアップロード
+                    </button>
+                    <button class="btn-primary" id="downloadAllBtn">
+                        <span class="btn-icon">📦</span>
+                        全て一括ダウンロード (ZIP)
+                    </button>
+                </div>
+            </div>
+
+            <div class="image-grid" id="imageGrid"></div>
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
